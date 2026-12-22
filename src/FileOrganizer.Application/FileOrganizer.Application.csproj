@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>FileOrganizer.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../FileOrganizer.Domain/FileOrganizer.Domain.csproj" />
+  </ItemGroup>
+</Project>

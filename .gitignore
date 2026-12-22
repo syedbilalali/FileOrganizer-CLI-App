@@ -1,0 +1,38 @@
+# Build and publish output
+/artifacts/
+**/bin/
+**/obj/
+**/TestResults/
+**/coverage/
+*.coverage
+*.coveragexml
+
+# IDE-local files
+.vs/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.*.local.json
+**/secrets*.json
+**/*credentials*.json
+
+# Private keys and local certificates
+*.pem
+*.pfx
+*.p12
+*.key
+*.ppk
+id_rsa*
+id_ed25519*
+
+# Local MCP configuration may contain private endpoints or credentials
+.mcp.json
+.vscode/mcp.json
