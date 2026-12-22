@@ -126,7 +126,7 @@ internal static class Program
                                    .ConfigureAwait(false))
                 {
                     AnsiConsole.WriteLine(
-                        $"{file.FullPath}\t{file.SizeBytes} bytes\t{file.LastModifiedUtc:O}");
+                        $"{file.FullPath}\t{file.Classification.Extension}\t{file.Classification.Category}\t{file.SizeBytes} bytes\t{file.LastModifiedUtc:O}");
                     fileCount++;
                 }
 

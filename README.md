@@ -26,7 +26,13 @@ dotnet run --project src/FileOrganizer.Cli -- health
 dotnet run --project src/FileOrganizer.Cli -- scan C 2
 ```
 
-The root help and version options, `health`, and the read-only `scan <drive> <depth>` command are implemented. Enter a drive letter such as `C` or `C:` and a non-negative maximum directory depth. Depth `0` scans files directly in the drive root; depth `1` also scans its immediate child directories. Scanning reports each file's full path, size, and last-modified timestamp; it does not modify files. Drives must exist and be ready. Reparse points are skipped, and inaccessible entries are reported through logs.
+The root help and version options, `health`, and the read-only `scan <drive> <depth>` command are implemented. Enter a drive letter such as `C` or `C:` and a non-negative maximum directory depth. Depth `0` scans files directly in the drive root; depth `1` also scans its immediate child directories. Each row reports full path, normalized extension, category, size, and last-modified timestamp. Classification uses file names only: it never opens or executes files, and scanning does not modify files. Drives must exist and be ready. Reparse points are skipped, and inaccessible entries are reported through logs.
+
+### File extension categories
+
+The maintained catalog currently classifies common Windows and cross-platform extensions as Documents and e-books, Images, Audio, Video, Archives and bundles, Executables and installers, Scripts and source code, Data and structured text, Web, Email and calendar, Fonts, Design/CAD/3D, Disk images and virtual machines, Backup and synchronization, Windows system and configuration, or Shortcuts and links. Unknown extensions are retained in normalized lower-case form and categorized as Other. Files with no extension and single-dot dotfiles are categorized as Other with an empty extension. Known compound archive suffixes such as `.tar.gz` are matched before the final extension.
+
+The catalog is curated, not exhaustive: Windows and applications allow arbitrary vendor-defined extensions. Deliberately chosen ambiguous mappings include `.m` and `.ts` as source code, `.mts` as video, `.vhd` as a virtual disk, `.inx` as Windows configuration, `.log` as data, `.dll` as Windows system, `.cbr`/`.cbz` as e-books, `.svg` as images, `.url` as shortcuts, and `.bin` as Other.
 
 The following command names remain explicit placeholders and return exit code `2`; they do not perform their advertised workflows:
 
@@ -51,7 +57,7 @@ dotnet build FileOrganizer.sln
 dotnet test FileOrganizer.sln
 ```
 
-The tests are local and deterministic. Scanner tests use isolated temporary directories; no real-drive scan, file movement, destructive user-data test, external AI provider, or credential is required.
+The tests are local and deterministic. Scanner tests use isolated temporary directories; no real-drive scan, file movement, destructive user-data test, external AI provider, or credential is required. See [CHANGELOG.md](CHANGELOG.md) for notable changes.
 
 ## Copilot agentic development
 
@@ -61,4 +67,4 @@ Available agents: architecture planner (read-only), .NET feature implementer, fi
 
 ## Remaining implementation
 
-Implement additional application use cases and domain models; validated path configuration for future workflows; filesystem safety abstractions beyond the initial read-only scanner; extension classification; recommendation and approval flows; safe movement and rollback; SQLite persistence and migrations; AI abstractions and provider implementations; reports; remaining command handlers; and corresponding tests and documentation. Commands must remain marked as unimplemented until their workflows are implemented and tested.
+Implement additional application use cases and domain models; validated path configuration for future workflows; filesystem safety abstractions beyond the initial read-only scanner; recommendation and approval flows; safe movement and rollback; SQLite persistence and migrations; AI abstractions and provider implementations; reports; remaining command handlers; and corresponding tests and documentation. Maintain and expand the curated extension catalog as needed without claiming exhaustive Windows extension coverage. Commands must remain marked as unimplemented until their workflows are implemented and tested.
