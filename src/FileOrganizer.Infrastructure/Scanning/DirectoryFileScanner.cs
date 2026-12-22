@@ -1,5 +1,6 @@
 using System.Runtime.CompilerServices;
 using FileOrganizer.Application.Scanning;
+using FileOrganizer.Domain.Files;
 using Microsoft.Extensions.Logging;
 
 namespace FileOrganizer.Infrastructure.Scanning;
@@ -117,7 +118,8 @@ public sealed class DirectoryFileScanner(ILogger<DirectoryFileScanner> logger) :
                         file = new ScannedFile(
                             Path.GetFullPath(fileInfo.FullName),
                             fileInfo.Length,
-                            fileInfo.LastWriteTimeUtc);
+                            fileInfo.LastWriteTimeUtc,
+                            WindowsFileExtensionCatalog.ClassifyFileName(fileInfo.Name));
                     }
                     catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
                     {
